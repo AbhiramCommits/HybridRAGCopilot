@@ -1,19 +1,23 @@
 import time
 from typing import List
 
+from hybridrag.config import settings
 from hybridrag.models import FusedResult, StageTimings
 from hybridrag.retrieval.bm25 import BM25Retriever
 from hybridrag.retrieval.dense import DenseRetriever
 from hybridrag.retrieval.fusion import reciprocal_rank_fusion
+from hybridrag.retrieval.rates import RateRetriever
 from hybridrag.retrieval.rerank import CrossEncoderReranker
 from hybridrag.retrieval.structured import StructuredRetriever
+
+RERANK_POOL = 20  # passages the reranker reads, whatever k_out is
 
 
 class HybridRetriever:
     def __init__(self, embedding_mode: str = "base"):
         self.dense = DenseRetriever(embedding_mode)
         self.bm25 = BM25Retriever()
-        self.structured = StructuredRetriever()
+        self.structured = RateRetriever() if settings.CORPUS == "real" else StructuredRetriever()
         self.reranker = CrossEncoderReranker()
 
     def retrieve(
@@ -65,12 +69,14 @@ class HybridRetriever:
                 result_lists.append(structured_results)
                 weights.append(1.2) # slight boost for metadata match
 
-            fused = reciprocal_rank_fusion(result_lists, k=60, weights=weights)[:k_out]
+            fused = reciprocal_rank_fusion(result_lists, k=60, weights=weights)
             timings["fusion"] = time.time() - t_start
+            if mode == "hybrid":
+                fused = fused[:k_out]
 
         if mode == "hybrid_rerank" and fused:
             t_start = time.time()
-            fused = self.reranker.rerank(query, fused, top_n=min(5, len(fused)))
+            fused = self.reranker.rerank(query, fused[:RERANK_POOL], top_n=k_out)
             timings["rerank"] = time.time() - t_start
 
         timings["total"] = time.time() - t0

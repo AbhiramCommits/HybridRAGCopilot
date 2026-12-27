@@ -16,6 +16,8 @@ try:
     DB_URL = settings.DATABASE_URL
     print("Using PostgreSQL database.")
 except Exception as e:
+    if settings.CORPUS == "real":
+        raise RuntimeError(f"The real corpus needs PostgreSQL at {settings.DATABASE_URL}") from e
     print(f"PostgreSQL not reachable ({e}), falling back to SQLite: {sqlite_url}")
     DB_URL = sqlite_url
 

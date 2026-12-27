@@ -5,9 +5,12 @@ __pycache__/
 .env
 venv/
 artifacts/
-results/
+results/eval_*.json
+results/feedback.jsonl
+results/ablation.md
 data/corpus/
 data/eval/
+data/real/handbook/
 .pytest_cache/
 .coverage
 htmlcov/

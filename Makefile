@@ -1,4 +1,4 @@
-.PHONY: db-up db-down seed ingest ingest-lora train-lora serve eval test lint clean
+.PHONY: db-up db-down seed ingest ingest-lora train-lora fetch-real ingest-real serve eval eval-real test lint clean
 
 db-up:
 	docker compose up -d
@@ -24,8 +24,14 @@ serve:
 eval:
 	python -m hybridrag.eval.harness --full
 
-regression:
-	python -m hybridrag.eval.harness --regression
+fetch-real:
+	python scripts/fetch_real_corpus.py
+
+ingest-real:
+	CORPUS=real python -m hybridrag.ingest.pipeline --mode base
+
+eval-real:
+	CORPUS=real python -m hybridrag.eval.real --out results/real.json
 
 test:
 	pytest -v --cov=hybridrag --cov-report=term-missing
@@ -34,4 +40,4 @@ lint:
 	ruff check .
 
 clean:
-	rm -rf artifacts/* results/* data/corpus/* data/eval/* __pycache__ .pytest_cache .coverage
+	rm -rf artifacts/* results/eval_*.json results/ablation.md results/feedback.jsonl data/corpus/* data/eval/* __pycache__ .pytest_cache .coverage

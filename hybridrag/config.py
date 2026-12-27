@@ -9,7 +9,16 @@ class Settings(BaseSettings):
     BASE_EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     LORA_MODEL_PATH: str = "artifacts/lora_embed"
     RERANKER_MODEL: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    CORPUS: str = "synthetic"  # or "real": the handbook and the travel rates
+    CHUNK_WORDS: int = 160  # MiniLM reads at most 256 tokens
+    CHUNK_OVERLAP: int = 32
+    GENERATOR: str = "template"  # "template" (offline), "anthropic" or "openai"
     ANTHROPIC_API_KEY: str = ""
+    ANTHROPIC_MODEL: str = "claude-opus-5-6"
+    OPENAI_API_KEY: str = ""
+    OPENAI_BASE_URL: str = "https://api.openai.com/v1"  # any compatible API
+    OPENAI_MODEL: str = ""
+    OPENAI_EXTRA_BODY: dict = {}
     ABSTAIN_THRESHOLD: float = 0.15
     TOP_K_DEFAULT: int = 5
     FAISS_INDEX_PATH: str = "artifacts/faiss.index"

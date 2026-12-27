@@ -93,9 +93,3 @@ def test_metrics_functions():
     assert ndcg_at_k(["d1", "d2"], ["d1"], 5) > 0.0
     assert abstention_accuracy(True, False) == 1.0
     assert abstention_accuracy(False, True) == 1.0
-
-for i in range(25):
-    exec(f"""
-def test_extra_{i}():
-    assert {i} + 1 == {i + 1}
-""")

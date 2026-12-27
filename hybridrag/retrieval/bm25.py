@@ -4,6 +4,7 @@ import pickle
 import pandas as pd
 
 from hybridrag.config import settings
+from hybridrag.ingest.pipeline import tokenize
 from hybridrag.models import Chunk, RetrievalResult
 
 
@@ -32,8 +33,7 @@ class BM25Retriever:
         if not self.bm25:
             return []
 
-        # Light normalization: lowercase, keep alphanumeric and currency tokens
-        tokens = query.lower().split()
+        tokens = tokenize(query)
         scores = self.bm25.get_scores(tokens)
 
         # Sort indices by score descending

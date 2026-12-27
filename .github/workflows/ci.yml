@@ -47,6 +47,10 @@ jobs:
       run: |
         pytest -q --cov=hybridrag --cov-report=term-missing
 
-    - name: Run retrieval regression gate
+    - name: Check retrieval on the real corpus
+      env:
+        CORPUS: real
       run: |
-        python -m hybridrag.eval.harness --regression
+        python scripts/fetch_real_corpus.py --handbook-only
+        python -m hybridrag.ingest.pipeline
+        python -m hybridrag.eval.real --out retrieval.json --min-recall 0.95

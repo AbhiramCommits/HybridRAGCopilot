@@ -1,0 +1,18 @@
+{
+ "all three": {
+  "recall_at_5": 0.985,
+  "reciprocal_rank": 0.978
+ },
+ "without dense": {
+  "recall_at_5": 0.926,
+  "reciprocal_rank": 0.919
+ },
+ "without bm25": {
+  "recall_at_5": 0.971,
+  "reciprocal_rank": 0.978
+ },
+ "without structured": {
+  "recall_at_5": 0.985,
+  "reciprocal_rank": 0.978
+ }
+}

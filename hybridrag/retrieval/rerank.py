@@ -4,6 +4,7 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from hybridrag.config import settings
+from hybridrag.ingest.pipeline import index_text
 from hybridrag.models import FusedResult
 
 
@@ -18,7 +19,7 @@ class CrossEncoderReranker:
         if not candidates:
             return []
 
-        pairs = [[query, c.chunk.content if c.chunk else ""] for c in candidates]
+        pairs = [[query, index_text(c.chunk) if c.chunk else ""] for c in candidates]
 
         with torch.no_grad():
             inputs = self.tokenizer(pairs, padding=True, truncation=True, return_tensors="pt", max_length=512)
