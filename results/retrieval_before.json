@@ -1,0 +1,127 @@
+{
+ "chunk_words": 320,
+ "passages": 2659,
+ "retrieval": {
+  "dense": {
+   "recall_at_5": 0.941,
+   "recall_at_10": 0.971,
+   "reciprocal_rank": 0.824,
+   "recall_at_5_by_group": {
+    "handbook": 1.0,
+    "rates": 1.0,
+    "both": 0.5
+   },
+   "p50_ms": 5.4,
+   "missed": [
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+   ]
+  },
+  "bm25": {
+   "recall_at_5": 0.662,
+   "recall_at_10": 0.721,
+   "reciprocal_rank": 0.569,
+   "recall_at_5_by_group": {
+    "handbook": 0.8,
+    "rates": 0.5,
+    "both": 0.375
+   },
+   "p50_ms": 4.0,
+   "missed": [
+    "H07",
+    "H08",
+    "H09",
+    "H16",
+    "R02",
+    "R03",
+    "R05",
+    "R09",
+    "R10",
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+   ]
+  },
+  "structured": {
+   "recall_at_5": 0.397,
+   "recall_at_10": 0.529,
+   "reciprocal_rank": 0.362,
+   "recall_at_5_by_group": {
+    "handbook": 0.5,
+    "rates": 0.2,
+    "both": 0.375
+   },
+   "p50_ms": 22.3,
+   "missed": [
+    "H02",
+    "H07",
+    "H08",
+    "H09",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H16",
+    "H17",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R08",
+    "R09",
+    "R10",
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+   ]
+  },
+  "hybrid": {
+   "recall_at_5": 0.765,
+   "recall_at_10": 0.853,
+   "reciprocal_rank": 0.597,
+   "recall_at_5_by_group": {
+    "handbook": 0.85,
+    "rates": 0.7,
+    "both": 0.5
+   },
+   "p50_ms": 35.7,
+   "missed": [
+    "H07",
+    "H09",
+    "H16",
+    "R02",
+    "R03",
+    "R10",
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+   ]
+  },
+  "hybrid_rerank": {
+   "recall_at_5": 0.824,
+   "recall_at_10": 0.824,
+   "reciprocal_rank": 0.785,
+   "recall_at_5_by_group": {
+    "handbook": 0.95,
+    "rates": 0.8,
+    "both": 0.25
+   },
+   "p50_ms": 418.0,
+   "missed": [
+    "H09",
+    "R03",
+    "R10",
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+   ]
+  }
+ }
+}

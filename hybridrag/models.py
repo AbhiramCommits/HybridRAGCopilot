@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class Chunk(BaseModel):
@@ -15,6 +15,12 @@ class Chunk(BaseModel):
     heading_path: List[str] = Field(default_factory=list)
     content: str
     source_type: str = "unstructured"  # unstructured or structured
+
+    @field_validator("heading_path", mode="before")
+    @classmethod
+    def from_parquet(cls, value):
+        """Parquet returns an array where the model wants a list."""
+        return value.tolist() if hasattr(value, "tolist") else value
 
 class Query(BaseModel):
     query: str
@@ -50,5 +56,6 @@ class Answer(BaseModel):
     citations: List[Citation] = Field(default_factory=list)
     confidence: float
     abstained: bool = False
+    rejected_citations: int = 0  # quotes the model gave that are not in the passage
     stage_timings: Dict[str, float] = Field(default_factory=dict)
     prompt_version: str = "v3_abstain_guard"

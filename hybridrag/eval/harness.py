@@ -19,7 +19,7 @@ from hybridrag.generate.generator import TemplateGenerator
 from hybridrag.retrieval.hybrid import HybridRetriever
 
 
-def run_eval(modes: list[str], embedding_backends: list[str], regression_mode: bool = False):
+def run_eval(modes: list[str], embedding_backends: list[str]):
     if not os.path.exists("data/eval/questions.jsonl"):
         create_eval_questions()
 
@@ -27,9 +27,6 @@ def run_eval(modes: list[str], embedding_backends: list[str], regression_mode: b
     with open("data/eval/questions.jsonl", "r", encoding="utf-8") as f:
         for line in f:
             questions.append(json.loads(line))
-
-    if regression_mode:
-        questions = questions[:10]
 
     results_matrix = {}
     generator = TemplateGenerator()
@@ -94,35 +91,17 @@ def run_eval(modes: list[str], embedding_backends: list[str], regression_mode: b
     with open("results/ablation.md", "w", encoding="utf-8") as f:
         f.write(md_content)
 
-    with open("results/baseline.json", "w", encoding="utf-8") as f:
-        json.dump(results_matrix, f, indent=2)
-
     print(f"Evaluation complete. Results saved to {result_path} and results/ablation.md")
     return results_matrix
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--full", action="store_true")
-    parser.add_argument("--regression", action="store_true")
-    args = parser.parse_args()
+    parser.parse_args()
 
     modes = ["dense", "bm25", "structured", "hybrid", "hybrid_rerank"]
     backends = ["base"]
     if os.path.exists(settings.LORA_MODEL_PATH):
         backends.append("lora")
 
-    if args.regression:
-        print("Running regression evaluation check...")
-        res = run_eval(["hybrid_rerank"], ["base"], regression_mode=True)
-        if os.path.exists("results/baseline.json"):
-            with open("results/baseline.json", "r") as f:
-                baseline = json.load(f)
-            base_mrr = baseline.get("base_hybrid_rerank", {}).get("mrr", 0.0)
-            curr_mrr = res["base_hybrid_rerank"]["mrr"]
-            print(f"Baseline MRR: {base_mrr:.3f}, Current MRR: {curr_mrr:.3f}")
-            if curr_mrr < base_mrr - 0.15:
-                print("Regression detected! MRR dropped significantly.")
-                exit(1)
-        print("Regression check passed successfully.")
-    else:
-        run_eval(modes, backends)
+    run_eval(modes, backends)

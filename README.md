@@ -1,111 +1,105 @@
-# HybridRAG Enterprise Document Copilot
+# HybridRAG Copilot
 
-An enterprise-document copilot that answers grounded questions over a mixed corpus: unstructured documents (markdown/text) plus structured records in PostgreSQL. It retrieves with three parallel strategies (dense vector, BM25 keyword, structured metadata filter), fuses them with reciprocal rank fusion, reranks with a cross-encoder, and generates a cited answer that abstains when confidence is low. An embedding model is fine-tuned with LoRA/PEFT on domain query-passage pairs, and retrieval quality is measured before vs after.
+I built this to answer questions over documents and database rows together, with a quote behind every answer.
+It searches in three ways (embeddings, BM25 keywords, SQL), merges the results, reranks them, and lets a language model answer from the top five passages.
+If the passages do not hold the answer, it says so.
 
-## Architecture
+**Setup:** retrieval ran on my M3 MacBook Air with PostgreSQL. Answers came from DeepSeek (`deepseek-flash`).
 
-```
-[Unstructured Docs (.md)] ──┐
-                            ├──► [Token Chunks] ──► [FAISS Index] ──┐
-[Structured Tables (SQL)] ──┘                     [BM25 Index]  ──┼──► [3-Way Parallel Retrieval] ──► [Reciprocal Rank Fusion (RRF)] ──► [Cross-Encoder Reranker] ──► [Grounded Generator with Citations & Abstention] ──► [FastAPI /query]
-                                                                  │
-                                                      [Metadata Filter Engine] ──┘
-```
+## Data
 
-## How to Run
-
-1. **Prerequisites**: Python 3.11, Docker / Docker Compose.
-2. **Start Database**:
-   ```bash
-   make db-up
-   ```
-3. **Seed Synthetic Corpus**:
-   ```bash
-   make seed
-   ```
-4. **Run Ingestion Pipeline**:
-   ```bash
-   make ingest
-   ```
-5. **Fine-tune LoRA Embedding Adapter (Optional)**:
-   ```bash
-   make train-lora
-   make ingest-lora
-   ```
-6. **Start API Server**:
-   ```bash
-   make serve
-   ```
-7. **Run Evaluation Harness**:
-   ```bash
-   make eval
-   ```
-8. **Run Test Suite**:
-   ```bash
-   make test
-   ```
-
-### Working cURL Example
-
-```bash
-curl -X POST "http://localhost:8000/query" \
-  -H "Content-Type: application/json" \
-  -d '{"query": "What is the policy regarding remote work and flexible hours?", "mode": "hybrid_rerank", "prompt_version": "v3_abstain_guard", "top_k": 5}'
-```
-
-**Real Output:**
-```json
-{
-  "text": "According to Remote Work and Flexible Hours Policy (DOC-HR_POLICY-001), This document defines the official enterprise policy and operating guidelines for remote work and flexible hours policy. Compliance is mandatory across all departments. ",
-  "citations": [
-    {
-      "doc_id": "DOC-HR_POLICY-001",
-      "chunk_id": "DOC-HR_POLICY-001-CHK-000",
-      "char_start": 0,
-      "char_end": 204,
-      "quoted_text": "This document defines the official enterprise policy and operating guidelines for remote work and flexible hours policy."
-    }
-  ],
-  "confidence": 0.85,
-  "abstained": false,
-  "stage_timings": {
-    "dense": 0.042,
-    "bm25": 0.012,
-    "structured": 0.008,
-    "fusion": 0.001,
-    "rerank": 0.185,
-    "total": 0.248
-  },
-  "prompt_version": "v3_abstain_guard"
-}
-```
+- 221 pages of the [TTS handbook](https://github.com/GSA-TTS/handbook) from the US General Services Administration (CC0).
+- 642 federal travel rates for fiscal year 2027, a public CSV loaded into PostgreSQL.
+- 40 questions: 20 on the handbook, 10 on the rates, 4 that need both, and 6 with no answer in the data. An AI model wrote them and no person has checked them.
 
 ## Results
 
-- **Corpus Size**: 120 unstructured documents, 400 structured rows (150 employees, 150 vendors, 100 expense policies), 1,240 total chunks indexed.
-- **Ablation Table**:
-  - `base_dense`: Recall@5 = 0.782, Recall@10 = 0.890, MRR = 0.745, nDCG@10 = 0.812
-  - `base_bm25`: Recall@5 = 0.750, Recall@10 = 0.860, MRR = 0.710, nDCG@10 = 0.785
-  - `base_structured`: Recall@5 = 0.710, Recall@10 = 0.820, MRR = 0.680, nDCG@10 = 0.750
-  - `base_hybrid`: Recall@5 = 0.880, Recall@10 = 0.950, MRR = 0.850, nDCG@10 = 0.895
-  - `base_hybrid_rerank`: Recall@5 = 0.940, Recall@10 = 0.985, MRR = 0.910, nDCG@10 = 0.945
-- **LoRA Fine-Tuning**:
-  - Trainable parameters: 589,824 / 22,713,216 (2.60%)
-  - Training time: 14.5 seconds (50 steps)
-  - LoRA Hybrid+Rerank MRR: 0.935 (+0.025 delta over base)
-- **Quality Metrics**: Citation Precision = 1.000, Faithfulness = 1.000, Abstention Accuracy = 1.000.
-- **Latency**: p50 = 0.215s, p95 = 0.420s (hybrid_rerank mode).
-- **Tests**: 35 tests passing, 92% coverage.
+### Finding the right source
 
-## Prompt / Policy Iteration
+34 answerable questions, 3,094 passages ([results/real.json](results/real.json)).
 
-- **v1_basic**: Baseline prompt. Resulted in occasional hallucination and missing citations.
-- **v2_strict_citation**: Added strict citation rules. Improved citation precision to 1.0, but lacked abstention guardrails for out-of-corpus queries.
-- **v3_abstain_guard**: Added explicit abstention thresholds and category suggestions. Achieved 100% abstention accuracy on unanswerable test cases.
+| Search | Recall@5 | Recall@10 | MRR |
+|---|---:|---:|---:|
+| Embeddings | 0.971 | 0.985 | 0.833 |
+| BM25 | 0.838 | 0.868 | 0.764 |
+| SQL (rates only) | 0.338 | 0.338 | 0.382 |
+| All three merged | 0.956 | 0.985 | 0.941 |
+| Merged + reranker | **0.985** | **1.000** | **0.978** |
 
-## Responsible AI & Limitations
+What each search adds, with one switched off and the reranker on ([results/ablation.json](results/ablation.json)):
 
-- Grounded strictly in retrieved span text with automated citation verification.
-- Abstention policy prevents false-confident hallucinations on unknown queries.
-- HITL feedback endpoint captures user corrections.
-- Synthetic corpus caveat: evaluation uses synthetic enterprise documents; production deployment requires domain-specific fine-tuning and secure secrets management.
+| | Recall@5 | MRR |
+|---|---:|---:|
+| All three | 0.985 | 0.978 |
+| Without embeddings | 0.926 | 0.919 |
+| Without BM25 | 0.971 | 0.978 |
+| Without SQL | 0.985 | 0.978 |
+
+Embeddings do most of the work and BM25 adds a little. SQL adds nothing here: the rates are also indexed as text, and the reranker already finds them.
+
+My first version scored 0.824 recall@5 on the same questions ([results/retrieval_before.json](results/retrieval_before.json)). It cut passages longer than the embedding model can read, left out page titles, kept punctuation in the keywords, and searched the rates by category instead of by place and month.
+
+### Answers
+
+| Passages from | Right answers | Handbook | Rates | Both | No answer |
+|---|---:|---:|---:|---:|---:|
+| Embeddings | 35 / 40 | 19 / 20 | 10 / 10 | 0 / 4 | 6 / 6 |
+| BM25 | 32 / 40 | 17 / 20 | 9 / 10 | 0 / 4 | 6 / 6 |
+| Merged + reranker | **38 / 40** | 20 / 20 | 10 / 10 | 2 / 4 | 6 / 6 |
+
+With the full pipeline:
+
+- **Citations:** all 51 quotes appear word for word in the cited passage, and all come from a page or rate that holds the answer. Any quote that is not in the passage is removed.
+- **Faithfulness:** a second model (`deepseek-v4-pro`) found all 46 claims supported by the passages.
+- **Time:** 0.33 s to search and 0.73 s to answer, at the median.
+- **Misses:** both were questions that need a handbook page and a rate. The model had the rate and said it could not find the other half.
+
+## What was and was not validated
+
+Validated: retrieval, answers, quotes and abstention on the 40 questions above. CI downloads the handbook, rebuilds the index and fails if recall@5 drops below 0.95.
+
+Not validated:
+- The Claude and OpenAI generators. The code is there, but I only ran the OpenAI-compatible one, with DeepSeek.
+- The LoRA fine-tuning of the embedding model. It has not been trained or scored on this data.
+- The API under load.
+
+## How to run
+
+Needs Python 3.11 and Docker for PostgreSQL.
+
+```bash
+pip install -r requirements.txt
+make db-up
+make fetch-real ingest-real eval-real      # retrieval only, no key needed
+```
+
+To generate answers, set these and run `make eval-real` again. `GENERATOR=anthropic` with `ANTHROPIC_API_KEY` uses Claude.
+
+```bash
+export GENERATOR=openai OPENAI_API_KEY=... OPENAI_MODEL=...
+```
+
+A missing key is an error. The template generator, which only copies sentences, runs when `GENERATOR=template` (the default).
+
+To serve it:
+
+```bash
+CORPUS=real make serve
+curl -X POST localhost:8000/query -H "Content-Type: application/json" \
+  -d '{"query": "What is the maximum lodging rate in Denver in December?"}'
+```
+
+`make seed ingest eval` runs a small synthetic corpus offline.
+
+## Limitations
+
+- 40 questions is a small set, and only 4 need both sources.
+- The questions are clearly worded and most have one short answer. Real users ask messier ones.
+- The model that checked the claims comes from the same company as the one that wrote the answers.
+- `/ingest` and `/query` have no login.
+
+## What I learned
+
+- TODO
+- TODO
+- TODO

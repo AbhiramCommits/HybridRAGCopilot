@@ -1,0 +1,2587 @@
+{
+ "chunk_words": 160,
+ "passages": 3094,
+ "retrieval": {
+  "dense": {
+   "recall_at_5": 0.971,
+   "recall_at_10": 0.985,
+   "reciprocal_rank": 0.833,
+   "recall_at_5_by_group": {
+    "handbook": 1.0,
+    "rates": 1.0,
+    "both": 0.75
+   },
+   "p50_ms": 3.7,
+   "missed": [
+    "B01",
+    "B02"
+   ]
+  },
+  "bm25": {
+   "recall_at_5": 0.838,
+   "recall_at_10": 0.868,
+   "reciprocal_rank": 0.764,
+   "recall_at_5_by_group": {
+    "handbook": 0.9,
+    "rates": 0.9,
+    "both": 0.375
+   },
+   "p50_ms": 3.0,
+   "missed": [
+    "H09",
+    "H16",
+    "R09",
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+   ]
+  },
+  "structured": {
+   "recall_at_5": 0.338,
+   "recall_at_10": 0.338,
+   "reciprocal_rank": 0.382,
+   "recall_at_5_by_group": {
+    "handbook": 0.0,
+    "rates": 1.0,
+    "both": 0.375
+   },
+   "p50_ms": 0.0,
+   "missed": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H19",
+    "H20",
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+   ]
+  },
+  "hybrid": {
+   "recall_at_5": 0.956,
+   "recall_at_10": 0.985,
+   "reciprocal_rank": 0.941,
+   "recall_at_5_by_group": {
+    "handbook": 1.0,
+    "rates": 1.0,
+    "both": 0.625
+   },
+   "p50_ms": 9.7,
+   "missed": [
+    "B01",
+    "B02",
+    "B04"
+   ]
+  },
+  "hybrid_rerank": {
+   "recall_at_5": 0.985,
+   "recall_at_10": 1.0,
+   "reciprocal_rank": 0.978,
+   "recall_at_5_by_group": {
+    "handbook": 1.0,
+    "rates": 1.0,
+    "both": 0.875
+   },
+   "p50_ms": 326.0,
+   "missed": [
+    "B02"
+   ]
+  }
+ },
+ "answers": {
+  "dense": {
+   "summary": {
+    "right_by_group": {
+     "handbook": [
+      19,
+      20
+     ],
+     "rates": [
+      10,
+      10
+     ],
+     "both": [
+      0,
+      4
+     ],
+     "no answer": [
+      6,
+      6
+     ]
+    },
+    "abstained_but_answerable": 2,
+    "answered_but_no_answer_exists": 0,
+    "quotes_given": 46,
+    "quotes_found_in_passage": 46,
+    "quotes_from_a_right_source": 46,
+    "p50_seconds": 0.715,
+    "tokens": {
+     "cached": 0,
+     "input": 30339,
+     "output": 2953
+    }
+   },
+   "rows": [
+    {
+     "id": "H01",
+     "question": "How long must I have been a federal employee before I can take paid parental leave?",
+     "answer": "You must have been a federal employee for 12 months to access Paid Parental Leave (most veterans are immediately eligible).",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/paid-parental-leave",
+       "quote": "You need to have been a federal employee for 12 months in order to access Paid Parental Leave (note: most veterans are immediately eligible)."
+      }
+     ],
+     "seconds": 1.0,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H02",
+     "question": "What is the most advanced sick leave I can request?",
+     "answer": "You can request up to 240 hours of advanced sick leave. If you are a term employee, you can request up to the total amount that you’ll earn during the rest of your term.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/leave",
+       "quote": "You can request up to 240 hours of advanced sick leave."
+      },
+      {
+       "doc_id": "travel-and-leave/leave",
+       "quote": "If you are a term employee, you can request up to the total amount that you’ll earn during the rest of your term."
+      }
+     ],
+     "seconds": 0.8,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "H03",
+     "question": "My wife is an injured servicemember. How many weeks of unpaid leave can I take to care for her?",
+     "answer": "You can take up to 26 weeks of unpaid FMLA to care for an ill servicemember or veteran if you are their spouse, child, parent, or next of kin.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/fmla",
+       "quote": "You can take up to 26 weeks of unpaid FMLA to care for an ill servicemember or veteran, if you are their spouse, child, parent, or next of kin."
+      }
+     ],
+     "seconds": 1.0,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H04",
+     "question": "I have worked for the government for seven years. How much annual leave do I earn per pay period?",
+     "answer": "Based on having worked for the federal government for seven years, you fall in the 'Between 3 and 15 years' category, so you earn 6 hours of annual leave per pay period.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/leave",
+       "quote": "Between 3 and 15 years: 6 hours per pay period"
+      }
+     ],
+     "seconds": 0.77,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H05",
+     "question": "How negative must my leave balance be before colleagues can donate leave to me?",
+     "answer": "You must have an anticipated negative leave balance of at least 24 hours.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/voluntary-leave-transfer-program",
+       "quote": "Have an anticipated negative leave balance of at least 24 hours"
+      }
+     ],
+     "seconds": 0.93,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H06",
+     "question": "Can someone on the maximum GSA salary be paid overtime?",
+     "answer": "No. If you make the maximum salary ($191,900 in 2024), you cannot receive overtime or comp time; you can only be compensated with credit hours on a flexible schedule, which should be set up ahead of time.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/overtime",
+       "quote": "If you make the maximum salary ($191,900 in 2024), you cannot receive overtime or comp time."
+      },
+      {
+       "doc_id": "travel-and-leave/overtime",
+       "quote": "You can only be compensated with credit hours on a flexible schedule, which should be set up ahead of time."
+      }
+     ],
+     "seconds": 1.09,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "H07",
+     "question": "How many business days does it take to set up a Concur account?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is TTS Travel 101 / Initial setup for travel, which describes the setup timeline in weeks rather than business days.",
+     "citations": [],
+     "seconds": 1.0,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "H08",
+     "question": "I moved house for a three-month project. Up to how many days can I relocate without updating GSA systems?",
+     "answer": "You can relocate for up to 120 days without updating GSA systems.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/travel-and-leave-policies/moving",
+       "quote": "If you are relocating for 120 days or less, you do not need to update GSA systems."
+      }
+     ],
+     "seconds": 0.76,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H09",
+     "question": "After a private holiday abroad, how soon do I have to fill in the debriefing form?",
+     "answer": "Within five days of your return from foreign travel, complete the Foreign Travel De-briefing form.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/travel-and-leave-policies/unofficial-foreign-travel",
+       "quote": "Within five days of your return from foreign travel, complete the Foreign Travel De-briefing form."
+      }
+     ],
+     "seconds": 0.67,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H10",
+     "question": "What is the longest a detail to another office can last in total?",
+     "answer": "Details typically last 120 days and can be extended for another 120 days (240 days total), but details may exceed 240 days if documented in an IAA or MOU's period of performance.",
+     "citations": [
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/external-details",
+       "quote": "Details last for 120 days. The detail can be extended for another 120 days (240 days total)"
+      },
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/external-details",
+       "quote": "Details may exceed 240 days if documented in an IAA or MOU's period of performance."
+      }
+     ],
+     "seconds": 0.73,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "H11",
+     "question": "How long after posting can I still edit a Slack message?",
+     "answer": "You can edit a Slack message for 5 minutes after it is posted.",
+     "citations": [
+      {
+       "doc_id": "tools/slack/notifications-general-communication",
+       "quote": "You can edit a message that has been sent in Slack for 5 minutes after it is posted."
+      }
+     ],
+     "seconds": 0.94,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H12",
+     "question": "How often do I need to log in to Qualtrics to keep my account?",
+     "answer": "You should log into Qualtrics once every 9 weeks to avoid being locked out of your account.",
+     "citations": [
+      {
+       "doc_id": "tools/qualtrics",
+       "quote": "log into Qualtrics once every 9 weeks"
+      }
+     ],
+     "seconds": 0.6,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H13",
+     "question": "How much can a sandbox user spend on cloud resources each month?",
+     "answer": "A sandbox user can spend up to $500 per month without explicit permission from Infrastructure.",
+     "citations": [
+      {
+       "doc_id": "launching-software/infrastructure",
+       "quote": "sandbox users can spend up to **\\$500 per month** without explicit permission from Infrastructure"
+      }
+     ],
+     "seconds": 0.6,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H14",
+     "question": "I submitted an intake form for a $30,000 purchase. When will the Office of Acquisition contact me?",
+     "answer": "If your request has been accepted, OA will contact you within 3 business days of submitting the intake form to introduce you to your CO.",
+     "citations": [
+      {
+       "doc_id": "18f/how-18f-works/procurements-over-10000",
+       "quote": "OA will contact you within 3 business days of submitting the intake form"
+      }
+     ],
+     "seconds": 0.8,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H15",
+     "question": "How early does PeopleOps get in touch before a term appointment ends?",
+     "answer": "TTS PeopleOps reaches out 6-7 months before an employee's term ends.",
+     "citations": [
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/term-extensions",
+       "quote": "6-7 months before an employee's term ends, TTS PeopleOps will reach out"
+      }
+     ],
+     "seconds": 0.8,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H16",
+     "question": "I am quitting. How long before my last day should I start the exit process?",
+     "answer": "You should begin the exit process at least two weeks before your last day of work.",
+     "citations": [
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/leaving-tts",
+       "quote": "Begin this process at least two weeks before your last day of work."
+      }
+     ],
+     "seconds": 0.97,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H17",
+     "question": "What do I have to do to host Zoom meetings longer than 40 minutes?",
+     "answer": "Check your Zoom profile to see your user type and meeting capacity, then submit a Service Now request to be upgraded to a Licensed user.",
+     "citations": [
+      {
+       "doc_id": "tools/zoom",
+       "quote": "You can check your Zoom profile to see your user type and meeting capacity."
+      },
+      {
+       "doc_id": "tools/zoom",
+       "quote": "Submit a Service Now request to be upgraded to a Licensed user."
+      }
+     ],
+     "seconds": 0.65,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "H18",
+     "question": "Which day of the week are Tock timecards due?",
+     "answer": "Tock timecards are due by the end of the day (close of business) on Friday each week.",
+     "citations": [
+      {
+       "doc_id": "tools/tock",
+       "quote": "You must review and submit your timecard each week by the end of the day (close of business) on Friday."
+      }
+     ],
+     "seconds": 0.67,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H19",
+     "question": "Which program that began at the White House did TTS grow out of?",
+     "answer": "TTS grew out of the Presidential Innovation Fellows (PIF) program, which was established by the White House in 2012.",
+     "citations": [
+      {
+       "doc_id": "about-us/centers-of-excellence/about/mission",
+       "quote": "TTS is a direct outgrowth of the PIF program, which was established by the White House in 2012."
+      }
+     ],
+     "seconds": 0.65,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H20",
+     "question": "What hourly rate does TTS use as a starting point for paying research participants?",
+     "answer": "$75 per hour",
+     "citations": [
+      {
+       "doc_id": "18f/how-18f-works/research-guidelines",
+       "quote": "In 2022, TTS considers $75/hour as a starting point for compensation."
+      }
+     ],
+     "seconds": 0.58,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "R01",
+     "question": "What is the maximum lodging rate in Denver in December?",
+     "answer": "The maximum lodging rate in Denver in December is $170 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-CO-DENVER-AURORA-2",
+       "quote": "Season: November 1, 2026 to March 31, 2027."
+      },
+      {
+       "doc_id": "RATE-CO-DENVER-AURORA-2",
+       "quote": "Maximum lodging rate: $170 per night."
+      }
+     ],
+     "seconds": 0.61,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R02",
+     "question": "How much can I spend per night on a hotel in Key West in February?",
+     "answer": "For February 2027 in Key West, Florida (Monroe County), the maximum lodging rate is $452 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-FL-KEY-WEST-3",
+       "quote": "Season: February 1, 2027 to April 30, 2027."
+      },
+      {
+       "doc_id": "RATE-FL-KEY-WEST-3",
+       "quote": "Maximum lodging rate: $452 per night."
+      }
+     ],
+     "seconds": 0.75,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R03",
+     "question": "What is the daily M&IE allowance for Nashville?",
+     "answer": "The daily M&IE allowance for Nashville, Tennessee is $86 per day.",
+     "citations": [
+      {
+       "doc_id": "RATE-TN-NASHVILLE-1",
+       "quote": "Meals and incidental expenses (M&IE): $86 per day."
+      }
+     ],
+     "seconds": 0.74,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "R04",
+     "question": "Per diem lodging rate for Jackson, Wyoming in July?",
+     "answer": "The maximum lodging rate for Jackson / Pinedale, Wyoming (Teton / Sublette counties) for the June 1, 2027 to September 30, 2027 season—which includes July—is $441 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-WY-JACKSON-PINEDALE-2",
+       "quote": "Season: June 1, 2027 to September 30, 2027."
+      },
+      {
+       "doc_id": "RATE-WY-JACKSON-PINEDALE-2",
+       "quote": "Maximum lodging rate: $441 per night."
+      }
+     ],
+     "seconds": 0.71,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R05",
+     "question": "What is the lodging limit in New York City in January?",
+     "answer": "The maximum lodging rate in New York City in January is $189 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-NY-NEW-YORK-CITY-2",
+       "quote": "Season: January 1, 2027 to February 28, 2027."
+      },
+      {
+       "doc_id": "RATE-NY-NEW-YORK-CITY-2",
+       "quote": "Maximum lodging rate: $189 per night."
+      }
+     ],
+     "seconds": 0.6,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R06",
+     "question": "Lodging rate for Portland, Maine in August?",
+     "answer": "The maximum lodging rate for Portland, Maine in August is $216 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-ME-PORTLAND-3",
+       "quote": "Season: June 1, 2027 to September 30, 2027."
+      },
+      {
+       "doc_id": "RATE-ME-PORTLAND-3",
+       "quote": "Maximum lodging rate: $216 per night."
+      }
+     ],
+     "seconds": 0.67,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R07",
+     "question": "Lodging rate for Portland, Oregon in August?",
+     "answer": "The maximum lodging rate for Portland, Oregon in August is $161 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-OR-PORTLAND-1",
+       "quote": "Maximum lodging rate: $161 per night."
+      },
+      {
+       "doc_id": "RATE-OR-PORTLAND-1",
+       "quote": "Season: October 1, 2026 to September 30, 2027."
+      }
+     ],
+     "seconds": 0.6,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R08",
+     "question": "What does the government pay for a hotel night in Charleston, West Virginia?",
+     "answer": "The maximum lodging rate for Charleston, West Virginia is $117 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-WV-CHARLESTON-1",
+       "quote": "Maximum lodging rate: $117 per night."
+      }
+     ],
+     "seconds": 0.54,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "R09",
+     "question": "What is the standard lodging rate for a county that is not on the list?",
+     "answer": "The standard lodging rate for a county not on the list is $113 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-STANDARD-RATE-1",
+       "quote": "Counties: All counties not listed."
+      },
+      {
+       "doc_id": "RATE-STANDARD-RATE-1",
+       "quote": "Maximum lodging rate: $113 per night."
+      }
+     ],
+     "seconds": 0.61,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R10",
+     "question": "Which lodging rate applies in Moab in July?",
+     "answer": "The maximum lodging rate in Moab for July is $165 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-UT-MOAB-4",
+       "quote": "Season: July 1, 2027 to August 31, 2027."
+      },
+      {
+       "doc_id": "RATE-UT-MOAB-4",
+       "quote": "Maximum lodging rate: $165 per night."
+      }
+     ],
+     "seconds": 0.72,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "B01",
+     "question": "I have a work trip to Aspen in January. What is the lodging rate, and how soon after the trip must I file my voucher?",
+     "answer": "I cannot answer this question based on the available internal documentation. The context provides the Aspen lodging rate for January ($419 per night, December 1, 2026 to March 31, 2027), but it does not state how soon after the trip a voucher must be filed. The closest relevant document category would be federal travel per diem rates and travel voucher filing policy.",
+     "citations": [],
+     "seconds": 0.87,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "B02",
+     "question": "I am going to Chicago in May. What is the lodging rate, and above what amount do I need receipts for other expenses?",
+     "answer": "For May in Chicago (Cook/Lake counties), the maximum lodging rate is $238 per night. The provided context does not state a receipt threshold for other expenses, so I cannot answer that part based on the available internal documentation; the closest relevant category is federal per diem rates for Chicago, Illinois.",
+     "citations": [
+      {
+       "doc_id": "RATE-IL-CHICAGO-3",
+       "quote": "Season: April 1, 2027 to June 30, 2027."
+      },
+      {
+       "doc_id": "RATE-IL-CHICAGO-3",
+       "quote": "Maximum lodging rate: $238 per night."
+      }
+     ],
+     "seconds": 0.79,
+     "right": false,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "B03",
+     "question": "I leave for Vail in 48 hours, in February. What is the lodging rate, and which number do I call to book?",
+     "answer": "For Vail, Colorado in February, the maximum lodging rate is $417 per night. I cannot answer which number to call to book, because the available internal documentation does not provide a booking phone number.",
+     "citations": [
+      {
+       "doc_id": "RATE-CO-VAIL-2",
+       "quote": "Season: December 1, 2026 to March 31, 2027."
+      },
+      {
+       "doc_id": "RATE-CO-VAIL-2",
+       "quote": "Maximum lodging rate: $417 per night."
+      }
+     ],
+     "seconds": 0.89,
+     "right": false,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "B04",
+     "question": "What are the daily meal rates at Yosemite in December, and how long after approval is a voucher paid out?",
+     "answer": "The daily M&IE rate at Yosemite in December is $86 per day. I cannot answer how long after approval a voucher is paid out based on the available internal documentation; the closest relevant document category is travel reimbursement FAQs.",
+     "citations": [
+      {
+       "doc_id": "RATE-CA-YOSEMITE-NATIONAL-PARK-2",
+       "quote": "Meals and incidental expenses (M&IE): $86 per day."
+      }
+     ],
+     "seconds": 0.7,
+     "right": false,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "U01",
+     "question": "What is the lodging rate in Honolulu in March?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is federal per diem rates by location and season.",
+     "citations": [],
+     "seconds": 0.67,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U02",
+     "question": "What is the per diem rate for Paris, France?",
+     "answer": "I cannot answer this question based on the available internal documentation. The provided context covers federal per diem rates for U.S. locations only and does not include Paris, France. The closest relevant document category is federal per diem rates for domestic locations.",
+     "citations": [],
+     "seconds": 0.67,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U03",
+     "question": "How many weeks of sabbatical can I take after ten years?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is leave types and paid parental leave (PPL).",
+     "citations": [],
+     "seconds": 1.01,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U04",
+     "question": "What is the yearly budget of the TTS Slack workspace?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is TTS internal communications and collaboration tools (Slack).",
+     "citations": [],
+     "seconds": 0.57,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U05",
+     "question": "What was the lodging rate in Denver in December 2019?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is federal per diem rates for Denver / Aurora, Colorado (CO), but the provided passages cover 2026–2027 seasons, not December 2019.",
+     "citations": [],
+     "seconds": 0.7,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U06",
+     "question": "Which dental insurance company does TTS recommend?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is Benefits > Submitting benefit forms > Insurance > Dental.",
+     "citations": [],
+     "seconds": 0.55,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    }
+   ]
+  },
+  "bm25": {
+   "summary": {
+    "right_by_group": {
+     "handbook": [
+      17,
+      20
+     ],
+     "rates": [
+      9,
+      10
+     ],
+     "both": [
+      0,
+      4
+     ],
+     "no answer": [
+      6,
+      6
+     ]
+    },
+    "abstained_but_answerable": 8,
+    "answered_but_no_answer_exists": 0,
+    "quotes_given": 37,
+    "quotes_found_in_passage": 37,
+    "quotes_from_a_right_source": 37,
+    "p50_seconds": 0.685,
+    "tokens": {
+     "cached": 1920,
+     "input": 33825,
+     "output": 2786
+    }
+   },
+   "rows": [
+    {
+     "id": "H01",
+     "question": "How long must I have been a federal employee before I can take paid parental leave?",
+     "answer": "You must have been a federal employee for 12 months to access Paid Parental Leave.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/paid-parental-leave",
+       "quote": "You need to have been a federal employee for 12 months in order to access Paid Parental Leave"
+      }
+     ],
+     "seconds": 1.14,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H02",
+     "question": "What is the most advanced sick leave I can request?",
+     "answer": "You can request up to 240 hours of advanced sick leave. If you are a term employee, you can request up to the total amount that you’ll earn during the rest of your term.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/leave",
+       "quote": "You can request up to 240 hours of advanced sick leave."
+      },
+      {
+       "doc_id": "travel-and-leave/leave",
+       "quote": "If you are a term employee, you can request up to the total amount that you’ll earn during the rest of your term."
+      }
+     ],
+     "seconds": 1.15,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "H03",
+     "question": "My wife is an injured servicemember. How many weeks of unpaid leave can I take to care for her?",
+     "answer": "You can take up to 26 weeks of unpaid FMLA to care for an ill servicemember or veteran if you are their spouse, child, parent, or next of kin.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/fmla",
+       "quote": "You can take up to 26 weeks of unpaid FMLA to care for an ill servicemember or veteran, if you are their spouse, child, parent, or next of kin."
+      }
+     ],
+     "seconds": 1.13,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H04",
+     "question": "I have worked for the government for seven years. How much annual leave do I earn per pay period?",
+     "answer": "Based on having worked for the federal government for seven years, you fall in the 'Between 3 and 15 years' category, so you earn 6 hours of annual leave per pay period.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/leave",
+       "quote": "Between 3 and 15 years: 6 hours per pay period"
+      }
+     ],
+     "seconds": 0.63,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H05",
+     "question": "How negative must my leave balance be before colleagues can donate leave to me?",
+     "answer": "You must have an anticipated negative leave balance of at least 24 hours.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/voluntary-leave-transfer-program",
+       "quote": "Have an anticipated negative leave balance of at least 24 hours"
+      }
+     ],
+     "seconds": 0.69,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H06",
+     "question": "Can someone on the maximum GSA salary be paid overtime?",
+     "answer": "No. If you make the maximum salary ($191,900 in 2024), you cannot receive overtime or comp time; you can only be compensated with credit hours on a flexible schedule, which should be set up ahead of time.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/overtime",
+       "quote": "If you make the maximum salary ($191,900 in 2024), you cannot receive overtime or comp time."
+      },
+      {
+       "doc_id": "travel-and-leave/overtime",
+       "quote": "You can only be compensated with credit hours on a flexible schedule, which should be set up ahead of time."
+      }
+     ],
+     "seconds": 0.93,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "H07",
+     "question": "How many business days does it take to set up a Concur account?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is travel and expense system access (Concur setup).",
+     "citations": [],
+     "seconds": 0.82,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "H08",
+     "question": "I moved house for a three-month project. Up to how many days can I relocate without updating GSA systems?",
+     "answer": "You can relocate for up to 120 days without formal approval; relocations longer than 120 days require emailing your supervisor as soon as you are thinking about moving.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/travel-and-leave-policies/moving",
+       "quote": "If you plan to permanently move or relocate for longer than 120 days, email your supervisor as soon as you are thinking about moving."
+      }
+     ],
+     "seconds": 0.94,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H09",
+     "question": "After a private holiday abroad, how soon do I have to fill in the debriefing form?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category would be travel or leave policies, which are not included in the provided context.",
+     "citations": [],
+     "seconds": 0.61,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "H10",
+     "question": "What is the longest a detail to another office can last in total?",
+     "answer": "A detail to another office can last up to 240 days total: it typically lasts 120 days and can be extended for another 120 days.",
+     "citations": [
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/assignee-detail",
+       "quote": "Details last up to 120 days and can be extended up to another 120 days (not to exceed 240 days total)"
+      }
+     ],
+     "seconds": 0.63,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H11",
+     "question": "How long after posting can I still edit a Slack message?",
+     "answer": "You can edit a message that has been sent in Slack for 5 minutes after it is posted.",
+     "citations": [
+      {
+       "doc_id": "tools/slack/notifications-general-communication",
+       "quote": "You can edit a message that has been sent in Slack for 5 minutes after it is posted."
+      }
+     ],
+     "seconds": 0.82,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H12",
+     "question": "How often do I need to log in to Qualtrics to keep my account?",
+     "answer": "You should log into Qualtrics once every 9 weeks to avoid being locked out of your account.",
+     "citations": [
+      {
+       "doc_id": "tools/qualtrics",
+       "quote": "log into Qualtrics once every 9 weeks"
+      }
+     ],
+     "seconds": 0.58,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H13",
+     "question": "How much can a sandbox user spend on cloud resources each month?",
+     "answer": "A sandbox user can spend up to $500 per month without explicit permission from Infrastructure.",
+     "citations": [
+      {
+       "doc_id": "launching-software/infrastructure",
+       "quote": "sandbox users can spend up to **\\$500 per month** without explicit permission from Infrastructure"
+      }
+     ],
+     "seconds": 0.57,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H14",
+     "question": "I submitted an intake form for a $30,000 purchase. When will the Office of Acquisition contact me?",
+     "answer": "If your request has been accepted, OA will contact you within 3 business days of submitting the intake form to introduce you to your Contracting Officer (CO).",
+     "citations": [
+      {
+       "doc_id": "18f/how-18f-works/procurements-over-10000",
+       "quote": "If your request has been accepted, OA will contact you within 3 business days of submitting the intake form to introduce you to your CO"
+      }
+     ],
+     "seconds": 0.67,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H15",
+     "question": "How early does PeopleOps get in touch before a term appointment ends?",
+     "answer": "TTS PeopleOps reaches out 6-7 months before an employee's term ends.",
+     "citations": [
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/term-extensions",
+       "quote": "6-7 months before an employee's term ends, TTS PeopleOps will reach out"
+      }
+     ],
+     "seconds": 0.88,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H16",
+     "question": "I am quitting. How long before my last day should I start the exit process?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category would be HR/offboarding or employee exit procedures.",
+     "citations": [],
+     "seconds": 0.58,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "H17",
+     "question": "What do I have to do to host Zoom meetings longer than 40 minutes?",
+     "answer": "Check your Zoom profile to see your user type and meeting capacity, and submit a Service Now request to be upgraded to a Licensed user.",
+     "citations": [
+      {
+       "doc_id": "tools/zoom",
+       "quote": "You can check your Zoom profile to see your user type and meeting capacity."
+      },
+      {
+       "doc_id": "tools/zoom",
+       "quote": "Submit a Service Now request to be upgraded to a Licensed user."
+      }
+     ],
+     "seconds": 0.62,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "H18",
+     "question": "Which day of the week are Tock timecards due?",
+     "answer": "Tock timecards are due by the end of the day (close of business) on Friday each week.",
+     "citations": [
+      {
+       "doc_id": "tools/tock",
+       "quote": "You must review and submit your timecard each week by the end of the day (close of business) on Friday."
+      }
+     ],
+     "seconds": 0.63,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H19",
+     "question": "Which program that began at the White House did TTS grow out of?",
+     "answer": "TTS grew out of the Presidential Innovation Fellows (PIF) program, which was established by the White House in 2012.",
+     "citations": [
+      {
+       "doc_id": "about-us/centers-of-excellence/about/mission",
+       "quote": "TTS is a direct outgrowth of the PIF program, which was established by the White House in 2012."
+      }
+     ],
+     "seconds": 0.61,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "H20",
+     "question": "What hourly rate does TTS use as a starting point for paying research participants?",
+     "answer": "$75 an hour",
+     "citations": [
+      {
+       "doc_id": "18f/how-18f-works/research-guidelines",
+       "quote": "sets a rate of $75 an hour for moderated research sessions"
+      },
+      {
+       "doc_id": "18f/how-18f-works/research-guidelines",
+       "quote": "TTS considers $75/hour as a starting point for compensation"
+      }
+     ],
+     "seconds": 0.89,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R01",
+     "question": "What is the maximum lodging rate in Denver in December?",
+     "answer": "The maximum lodging rate in Denver in December is $170 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-CO-DENVER-AURORA-2",
+       "quote": "Season: November 1, 2026 to March 31, 2027."
+      },
+      {
+       "doc_id": "RATE-CO-DENVER-AURORA-2",
+       "quote": "Maximum lodging rate: $170 per night."
+      }
+     ],
+     "seconds": 0.62,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R02",
+     "question": "How much can I spend per night on a hotel in Key West in February?",
+     "answer": "For Key West, Florida (Monroe County) during the February 1, 2027 to April 30, 2027 season, the maximum lodging rate is $452 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-FL-KEY-WEST-3",
+       "quote": "Season: February 1, 2027 to April 30, 2027."
+      },
+      {
+       "doc_id": "RATE-FL-KEY-WEST-3",
+       "quote": "Maximum lodging rate: $452 per night."
+      }
+     ],
+     "seconds": 0.73,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R03",
+     "question": "What is the daily M&IE allowance for Nashville?",
+     "answer": "The daily M&IE allowance for Nashville, Tennessee is $86 per day.",
+     "citations": [
+      {
+       "doc_id": "RATE-TN-NASHVILLE-1",
+       "quote": "Meals and incidental expenses (M&IE): $86 per day."
+      }
+     ],
+     "seconds": 0.71,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "R04",
+     "question": "Per diem lodging rate for Jackson, Wyoming in July?",
+     "answer": "The maximum lodging rate for Jackson / Pinedale, Wyoming (WY) from June 1, 2027 to September 30, 2027 is $441 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-WY-JACKSON-PINEDALE-2",
+       "quote": "Season: June 1, 2027 to September 30, 2027."
+      },
+      {
+       "doc_id": "RATE-WY-JACKSON-PINEDALE-2",
+       "quote": "Maximum lodging rate: $441 per night."
+      }
+     ],
+     "seconds": 0.76,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R05",
+     "question": "What is the lodging limit in New York City in January?",
+     "answer": "The lodging limit in New York City in January is $189 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-NY-NEW-YORK-CITY-2",
+       "quote": "Season: January 1, 2027 to February 28, 2027."
+      },
+      {
+       "doc_id": "RATE-NY-NEW-YORK-CITY-2",
+       "quote": "Maximum lodging rate: $189 per night."
+      }
+     ],
+     "seconds": 0.79,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R06",
+     "question": "Lodging rate for Portland, Maine in August?",
+     "answer": "The maximum lodging rate for Portland, Maine in August is $216 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-ME-PORTLAND-3",
+       "quote": "Season: June 1, 2027 to September 30, 2027."
+      },
+      {
+       "doc_id": "RATE-ME-PORTLAND-3",
+       "quote": "Maximum lodging rate: $216 per night."
+      }
+     ],
+     "seconds": 0.76,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R07",
+     "question": "Lodging rate for Portland, Oregon in August?",
+     "answer": "The maximum lodging rate for Portland, Oregon is $161 per night, applicable during the season from October 1, 2026 to September 30, 2027, which includes August.",
+     "citations": [
+      {
+       "doc_id": "RATE-OR-PORTLAND-1",
+       "quote": "Maximum lodging rate: $161 per night."
+      },
+      {
+       "doc_id": "RATE-OR-PORTLAND-1",
+       "quote": "Season: October 1, 2026 to September 30, 2027."
+      }
+     ],
+     "seconds": 0.68,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "R08",
+     "question": "What does the government pay for a hotel night in Charleston, West Virginia?",
+     "answer": "The government maximum lodging rate for Charleston, West Virginia is $117 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-WV-CHARLESTON-1",
+       "quote": "Maximum lodging rate: $117 per night."
+      }
+     ],
+     "seconds": 0.61,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1
+    },
+    {
+     "id": "R09",
+     "question": "What is the standard lodging rate for a county that is not on the list?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is travel and lodging booking (Concur hotel booking / per diem rates).",
+     "citations": [],
+     "seconds": 0.59,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "R10",
+     "question": "Which lodging rate applies in Moab in July?",
+     "answer": "The maximum lodging rate in Moab in July is $165 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-UT-MOAB-4",
+       "quote": "Season: July 1, 2027 to August 31, 2027."
+      },
+      {
+       "doc_id": "RATE-UT-MOAB-4",
+       "quote": "Maximum lodging rate: $165 per night."
+      }
+     ],
+     "seconds": 1.24,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2
+    },
+    {
+     "id": "B01",
+     "question": "I have a work trip to Aspen in January. What is the lodging rate, and how soon after the trip must I file my voucher?",
+     "answer": "I cannot answer this question based on the available internal documentation. The provided passages do not state the lodging rate for Aspen in January or the deadline for filing a voucher after a trip. The closest relevant document category is travel reimbursement FAQs, specifically those about creating a voucher from an authorization.",
+     "citations": [],
+     "seconds": 0.72,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "B02",
+     "question": "I am going to Chicago in May. What is the lodging rate, and above what amount do I need receipts for other expenses?",
+     "answer": "I cannot answer this question based on the available internal documentation. The context does not state the lodging rate for Chicago in May or the receipt threshold for other expenses. The closest relevant document category is the Travel Guide (travel booking, lodging, and receipts/expenses guidance).",
+     "citations": [],
+     "seconds": 0.71,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "B03",
+     "question": "I leave for Vail in 48 hours, in February. What is the lodging rate, and which number do I call to book?",
+     "answer": "I cannot answer this question based on the available internal documentation. The context does not provide the lodging rate for Vail in February. The closest relevant document category is travel booking/lodging (including booking lodging outside of Concur and contacting AdTrav).",
+     "citations": [],
+     "seconds": 0.67,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "B04",
+     "question": "What are the daily meal rates at Yosemite in December, and how long after approval is a voucher paid out?",
+     "answer": "I cannot answer this question based on the available internal documentation. The context does not provide daily meal rates for Yosemite in December. The closest relevant document category is travel reimbursement and M&IE (Meals and Incidental Expenses) guidance.",
+     "citations": [],
+     "seconds": 0.62,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U01",
+     "question": "What is the lodging rate in Honolulu in March?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is federal per diem rates by location.",
+     "citations": [],
+     "seconds": 0.78,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U02",
+     "question": "What is the per diem rate for Paris, France?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is federal per diem rates for domestic U.S. locations (e.g., Massachusetts cities).",
+     "citations": [],
+     "seconds": 0.65,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U03",
+     "question": "How many weeks of sabbatical can I take after ten years?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is Paid parental leave (PPL) / leave policies.",
+     "citations": [],
+     "seconds": 0.58,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U04",
+     "question": "What is the yearly budget of the TTS Slack workspace?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is Slack channel usage and best practices.",
+     "citations": [],
+     "seconds": 0.55,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U05",
+     "question": "What was the lodging rate in Denver in December 2019?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is federal per diem rates for Denver/Aurora, Colorado, but the provided passages cover 2026–2027 seasons, not December 2019.",
+     "citations": [],
+     "seconds": 0.86,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U06",
+     "question": "Which dental insurance company does TTS recommend?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is Benefits > Insurance > Dental.",
+     "citations": [],
+     "seconds": 0.68,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    }
+   ]
+  },
+  "hybrid_rerank": {
+   "summary": {
+    "right_by_group": {
+     "handbook": [
+      20,
+      20
+     ],
+     "rates": [
+      10,
+      10
+     ],
+     "both": [
+      2,
+      4
+     ],
+     "no answer": [
+      6,
+      6
+     ]
+    },
+    "abstained_but_answerable": 1,
+    "answered_but_no_answer_exists": 0,
+    "quotes_given": 51,
+    "quotes_found_in_passage": 51,
+    "quotes_from_a_right_source": 51,
+    "p50_seconds": 0.73,
+    "tokens": {
+     "cached": 2688,
+     "input": 28325,
+     "output": 3005
+    },
+    "judge": "deepseek-v4-pro",
+    "claims": 46,
+    "claims_supported": 46,
+    "judge_tokens": {
+     "cached": 0,
+     "input": 21923,
+     "output": 3686
+    }
+   },
+   "rows": [
+    {
+     "id": "H01",
+     "question": "How long must I have been a federal employee before I can take paid parental leave?",
+     "answer": "You must have been a federal employee for 12 months to access Paid Parental Leave (most veterans are immediately eligible).",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/paid-parental-leave",
+       "quote": "You need to have been a federal employee for 12 months in order to access Paid Parental Leave (note: most veterans are immediately eligible)."
+      }
+     ],
+     "seconds": 0.75,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "You must have been a federal employee for 12 months to access Paid Parental Leave",
+       "reason": "The source 'Paid parental leave (PPL)' states: 'You need to have been a federal employee for 12 months in order to access Paid Parental Leave'. The source 'Family Medical Leave Act (FMLA)' also states: 'you must have at least one year of federal service to use PPL'.",
+       "supported": true
+      },
+      {
+       "claim": "most veterans are immediately eligible",
+       "reason": "The source 'Paid parental leave (PPL)' states: 'note: most veterans are immediately eligible'.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H02",
+     "question": "What is the most advanced sick leave I can request?",
+     "answer": "You can request up to 240 hours of advanced sick leave. If you are a term employee, you can request up to the total amount that you’ll earn during the rest of your term.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/advanced-sick-leave",
+       "quote": "You can request up to 240 hours of advanced sick leave."
+      },
+      {
+       "doc_id": "travel-and-leave/advanced-sick-leave",
+       "quote": "If you are a term employee, you can request up to the total amount that you’ll earn during the rest of your term."
+      }
+     ],
+     "seconds": 0.9,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "You can request up to 240 hours of advanced sick leave.",
+       "reason": "The source 'Advanced sick leave' states: 'You can request up to 240 hours of advanced sick leave.'",
+       "supported": true
+      },
+      {
+       "claim": "If you are a term employee, you can request up to the total amount that you’ll earn during the rest of your term.",
+       "reason": "The source 'Advanced sick leave' states: 'If you are a term employee, you can request up to the total amount that you’ll earn during the rest of your term.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H03",
+     "question": "My wife is an injured servicemember. How many weeks of unpaid leave can I take to care for her?",
+     "answer": "You can take up to 26 weeks of unpaid FMLA to care for an ill servicemember or veteran if you are their spouse, child, parent, or next of kin.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/fmla",
+       "quote": "You can take up to 26 weeks of unpaid FMLA to care for an ill servicemember or veteran, if you are their spouse, child, parent, or next of kin."
+      }
+     ],
+     "seconds": 0.85,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "You can take up to 26 weeks of unpaid FMLA to care for an ill servicemember or veteran if you are their spouse, child, parent, or next of kin.",
+       "reason": "The first source states: 'You can take up to 26 weeks of unpaid FMLA to care for an ill servicemember or veteran, if you are their spouse, child, parent, or next of kin.' This directly supports the claim.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H04",
+     "question": "I have worked for the government for seven years. How much annual leave do I earn per pay period?",
+     "answer": "You earn 6 hours of annual leave per pay period because you have worked for the federal government between 3 and 15 years.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/leave",
+       "quote": "Between 3 and 15 years: 6 hours per pay period"
+      }
+     ],
+     "seconds": 0.59,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "You earn 6 hours of annual leave per pay period",
+       "reason": "The source states that annual leave accrues based on length of service: fewer than 3 years: 4 hours, between 3 and 15 years: 6 hours, 15+ years: 8 hours. Since the user has worked for 7 years, they fall in the 3-15 year range, so 6 hours is correct.",
+       "supported": true
+      },
+      {
+       "claim": "because you have worked for the federal government between 3 and 15 years",
+       "reason": "The source explicitly states that employees with between 3 and 15 years of service earn 6 hours per pay period. The user's 7 years falls within this range.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H05",
+     "question": "How negative must my leave balance be before colleagues can donate leave to me?",
+     "answer": "You must have an anticipated negative leave balance of at least 24 hours.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/voluntary-leave-transfer-program",
+       "quote": "Have an anticipated negative leave balance of at least 24 hours"
+      }
+     ],
+     "seconds": 0.75,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "You must have an anticipated negative leave balance of at least 24 hours.",
+       "reason": "The source 'Voluntary Leave Transfer Program' states: 'To be eligible for VLTP, you must have all of the following: ... Have an anticipated negative leave balance of at least 24 hours'.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H06",
+     "question": "Can someone on the maximum GSA salary be paid overtime?",
+     "answer": "No. If you make the maximum salary ($191,900 in 2024), you cannot receive overtime or comp time; you can only be compensated with credit hours on a flexible schedule, which should be set up ahead of time.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/overtime",
+       "quote": "If you make the maximum salary ($191,900 in 2024), you cannot receive overtime or comp time."
+      },
+      {
+       "doc_id": "travel-and-leave/overtime",
+       "quote": "You can only be compensated with credit hours on a flexible schedule, which should be set up ahead of time."
+      }
+     ],
+     "seconds": 0.93,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "If you make the maximum salary ($191,900 in 2024), you cannot receive overtime or comp time.",
+       "reason": "The source states: 'If you make the maximum salary ($191,900 in 2024), you cannot receive overtime or comp time.'",
+       "supported": true
+      },
+      {
+       "claim": "You can only be compensated with credit hours on a flexible schedule.",
+       "reason": "The source states: 'You can only be compensated with credit hours on a flexible schedule.'",
+       "supported": true
+      },
+      {
+       "claim": "Credit hours should be set up ahead of time.",
+       "reason": "The source states: 'which should be set up ahead of time.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H07",
+     "question": "How many business days does it take to set up a Concur account?",
+     "answer": "Please allow 10 business days for your account setup.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/travel-and-leave-policies/first-time-travel-get-in-concur",
+       "quote": "Please allow 10 business days for your account setup."
+      }
+     ],
+     "seconds": 1.26,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "Please allow 10 business days for your account setup.",
+       "reason": "The source 'Get access to Concur' states: 'Please allow 10 business days for your account setup.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H08",
+     "question": "I moved house for a three-month project. Up to how many days can I relocate without updating GSA systems?",
+     "answer": "You can relocate for up to 120 days without updating GSA systems.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/travel-and-leave-policies/moving",
+       "quote": "If you are relocating for 120 days or less, you do not need to update GSA systems."
+      }
+     ],
+     "seconds": 0.98,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "You can relocate for up to 120 days without updating GSA systems.",
+       "reason": "The source states: 'If you are relocating for 120 days or less, you do not need to update GSA systems.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H09",
+     "question": "After a private holiday abroad, how soon do I have to fill in the debriefing form?",
+     "answer": "Within five days of your return from foreign travel, complete the Foreign Travel De-briefing form.",
+     "citations": [
+      {
+       "doc_id": "travel-and-leave/travel-and-leave-policies/unofficial-foreign-travel",
+       "quote": "Within five days of your return from foreign travel, complete the Foreign Travel De-briefing form."
+      }
+     ],
+     "seconds": 0.64,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "Within five days of your return from foreign travel, complete the Foreign Travel De-briefing form.",
+       "reason": "The source 'Unofficial Foreign Travel' states: 'Within five days of your return from foreign travel, complete the Foreign Travel De-briefing form.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H10",
+     "question": "What is the longest a detail to another office can last in total?",
+     "answer": "A detail can last up to 240 days total (120 days plus one 120-day extension), though details may exceed 240 days if documented in an IAA or MOU's period of performance.",
+     "citations": [
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/assignee-detail",
+       "quote": "Details last up to 120 days and can be extended up to another 120 days (not to exceed 240 days total)"
+      },
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/external-details",
+       "quote": "Details may exceed 240 days if documented in an IAA or MOU's period of performance."
+      }
+     ],
+     "seconds": 0.83,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "A detail can last up to 240 days total (120 days plus one 120-day extension).",
+       "reason": "Multiple sources state that details last for 120 days and can be extended for another 120 days, totaling 240 days.",
+       "supported": true
+      },
+      {
+       "claim": "Details may exceed 240 days if documented in an IAA or MOU's period of performance.",
+       "reason": "The source 'Details with Other Agencies' explicitly states: 'Details may exceed 240 days if documented in an IAA or MOU's period of performance.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H11",
+     "question": "How long after posting can I still edit a Slack message?",
+     "answer": "You can edit a Slack message for 5 minutes after it is posted.",
+     "citations": [
+      {
+       "doc_id": "tools/slack/notifications-general-communication",
+       "quote": "You can edit a message that has been sent in Slack for 5 minutes after it is posted."
+      }
+     ],
+     "seconds": 0.87,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "You can edit a Slack message for 5 minutes after it is posted.",
+       "reason": "The first source states: 'You can edit a message that has been sent in Slack for 5 minutes after it is posted.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H12",
+     "question": "How often do I need to log in to Qualtrics to keep my account?",
+     "answer": "You should log into Qualtrics once every 9 weeks to avoid being locked out of your account.",
+     "citations": [
+      {
+       "doc_id": "tools/qualtrics",
+       "quote": "log into Qualtrics once every 9 weeks"
+      }
+     ],
+     "seconds": 0.55,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "You should log into Qualtrics once every 9 weeks to avoid being locked out of your account.",
+       "reason": "The first source states: 'If you plan to not use Qualtrics for long periods of time, it's advisable to set-up a calendar invite to log into Qualtrics once every 9 weeks otherwise you'll be locked out of your account.' This directly supports the claim.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H13",
+     "question": "How much can a sandbox user spend on cloud resources each month?",
+     "answer": "A sandbox user can spend up to $500 per month without explicit permission from Infrastructure.",
+     "citations": [
+      {
+       "doc_id": "launching-software/infrastructure",
+       "quote": "sandbox users can spend up to **\\$500 per month** without explicit permission from Infrastructure"
+      }
+     ],
+     "seconds": 0.74,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "A sandbox user can spend up to $500 per month without explicit permission from Infrastructure.",
+       "reason": "The first source explicitly states: 'sandbox users can spend up to $500 per month without explicit permission from Infrastructure.' The second source also states: 'Creating resources that will cost more than $500 per month requires prior agreement from the Tech Operations team,' which implies that spending up to $500 does not require prior agreement.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H14",
+     "question": "I submitted an intake form for a $30,000 purchase. When will the Office of Acquisition contact me?",
+     "answer": "If your request has been accepted, OA will contact you within 3 business days of submitting the intake form to introduce you to your Contracting Officer (CO).",
+     "citations": [
+      {
+       "doc_id": "18f/how-18f-works/procurements-over-10000",
+       "quote": "If your request has been accepted, OA will contact you within 3 business days of submitting the intake form to introduce you to your CO"
+      }
+     ],
+     "seconds": 0.64,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "If your request has been accepted, OA will contact you within 3 business days of submitting the intake form to introduce you to your Contracting Officer (CO).",
+       "reason": "The first source states: 'If your request has been accepted, OA will contact you within 3 business days of submitting the intake form to introduce you to your CO, the person who will do the buying for you.' This directly supports the claim.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H15",
+     "question": "How early does PeopleOps get in touch before a term appointment ends?",
+     "answer": "TTS PeopleOps reaches out 6-7 months before an employee's term ends.",
+     "citations": [
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/term-extensions",
+       "quote": "6-7 months before an employee's term ends, TTS PeopleOps will reach out"
+      }
+     ],
+     "seconds": 0.91,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "TTS PeopleOps reaches out 6-7 months before an employee's term ends.",
+       "reason": "The source states: '6-7 months before an employee's term ends, TTS PeopleOps will reach out to the Supervisor of the employee and the Director of that office with a list of staff whose terms are about to end.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H16",
+     "question": "I am quitting. How long before my last day should I start the exit process?",
+     "answer": "Begin the exit process at least two weeks before your last day of work.",
+     "citations": [
+      {
+       "doc_id": "hiring-staying-or-changing-jobs/leaving-tts",
+       "quote": "Begin this process at least two weeks before your last day of work."
+      }
+     ],
+     "seconds": 0.67,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "Begin the exit process at least two weeks before your last day of work.",
+       "reason": "The source 'Leaving TTS & Offboarding' states: 'Begin this process at least two weeks before your last day of work.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H17",
+     "question": "What do I have to do to host Zoom meetings longer than 40 minutes?",
+     "answer": "Check your Zoom profile to see your user type and meeting capacity, then submit a Service Now request to be upgraded to a Licensed user.",
+     "citations": [
+      {
+       "doc_id": "tools/zoom",
+       "quote": "You can check your Zoom profile to see your user type and meeting capacity."
+      },
+      {
+       "doc_id": "tools/zoom",
+       "quote": "Submit a Service Now request to be upgraded to a Licensed user."
+      }
+     ],
+     "seconds": 0.58,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "Check your Zoom profile to see your user type and meeting capacity.",
+       "reason": "The first source states: 'You can check your Zoom profile to see your user type and meeting capacity.'",
+       "supported": true
+      },
+      {
+       "claim": "Submit a Service Now request to be upgraded to a Licensed user.",
+       "reason": "The first source states: 'Submit a Service Now request to be upgraded to a Licensed user.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H18",
+     "question": "Which day of the week are Tock timecards due?",
+     "answer": "Tock timecards are due each week by the end of the day (close of business) on Friday.",
+     "citations": [
+      {
+       "doc_id": "tools/tock",
+       "quote": "You must review and submit your timecard each week by the end of the day (close of business) on Friday."
+      }
+     ],
+     "seconds": 0.93,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "Tock timecards are due each week by the end of the day (close of business) on Friday.",
+       "reason": "The source states: 'You must review and submit your timecard each week by the end of the day (close of business) on Friday.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H19",
+     "question": "Which program that began at the White House did TTS grow out of?",
+     "answer": "TTS grew out of the Presidential Innovation Fellows (PIF) program, which was established by the White House in 2012.",
+     "citations": [
+      {
+       "doc_id": "about-us/centers-of-excellence/about/mission",
+       "quote": "TTS is a direct outgrowth of the PIF program, which was established by the White House in 2012."
+      }
+     ],
+     "seconds": 0.71,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "TTS grew out of the Presidential Innovation Fellows (PIF) program",
+       "reason": "The source 'Mission, approach, and history' states: 'TTS is a direct outgrowth of the PIF program'.",
+       "supported": true
+      },
+      {
+       "claim": "PIF program was established by the White House in 2012",
+       "reason": "The source 'Mission, approach, and history' states: 'the Presidential Innovation Fellows (PIF) program, which was established by the White House in 2012.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "H20",
+     "question": "What hourly rate does TTS use as a starting point for paying research participants?",
+     "answer": "$75 per hour is the starting point for compensation.",
+     "citations": [
+      {
+       "doc_id": "18f/how-18f-works/research-guidelines",
+       "quote": "TTS considers $75/hour as a starting point for compensation"
+      }
+     ],
+     "seconds": 0.64,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "$75 per hour is the starting point for compensation.",
+       "reason": "The source states: 'In 2022, TTS considers $75/hour as a starting point for compensation.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R01",
+     "question": "What is the maximum lodging rate in Denver in December?",
+     "answer": "The maximum lodging rate in Denver for December is $170 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-CO-DENVER-AURORA-2",
+       "quote": "Season: November 1, 2026 to March 31, 2027."
+      },
+      {
+       "doc_id": "RATE-CO-DENVER-AURORA-2",
+       "quote": "Maximum lodging rate: $170 per night."
+      }
+     ],
+     "seconds": 0.58,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "The maximum lodging rate in Denver for December is $170 per night.",
+       "reason": "The source for Denver / Aurora, Colorado (CO) lists a season from November 1, 2026 to March 31, 2027 with a maximum lodging rate of $170 per night. December falls within this season.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R02",
+     "question": "How much can I spend per night on a hotel in Key West in February?",
+     "answer": "For February in Key West, the maximum lodging rate is $452 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-FL-KEY-WEST-3",
+       "quote": "Season: February 1, 2027 to April 30, 2027."
+      },
+      {
+       "doc_id": "RATE-FL-KEY-WEST-3",
+       "quote": "Maximum lodging rate: $452 per night."
+      }
+     ],
+     "seconds": 0.81,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "For February in Key West, the maximum lodging rate is $452 per night.",
+       "reason": "The source for Key West, Florida (FL) with season February 1, 2027 to April 30, 2027 states a maximum lodging rate of $452 per night. February falls within this season.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R03",
+     "question": "What is the daily M&IE allowance for Nashville?",
+     "answer": "The daily M&IE allowance for Nashville is $86 per day.",
+     "citations": [
+      {
+       "doc_id": "RATE-TN-NASHVILLE-1",
+       "quote": "Meals and incidental expenses (M&IE): $86 per day."
+      }
+     ],
+     "seconds": 0.53,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "The daily M&IE allowance for Nashville is $86 per day.",
+       "reason": "The source 'Per diem rates: Nashville, Tennessee (TN)' states 'Meals and incidental expenses (M&IE): $86 per day.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R04",
+     "question": "Per diem lodging rate for Jackson, Wyoming in July?",
+     "answer": "The maximum lodging rate for Jackson / Pinedale, Wyoming (Teton / Sublette counties) during the June 1, 2027 to September 30, 2027 season—which includes July—is $441 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-WY-JACKSON-PINEDALE-2",
+       "quote": "Jackson / Pinedale, Wyoming (WY)"
+      },
+      {
+       "doc_id": "RATE-WY-JACKSON-PINEDALE-2",
+       "quote": "Season: June 1, 2027 to September 30, 2027."
+      },
+      {
+       "doc_id": "RATE-WY-JACKSON-PINEDALE-2",
+       "quote": "Maximum lodging rate: $441 per night."
+      }
+     ],
+     "seconds": 0.78,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 3,
+     "quotes_found": 3,
+     "quotes_from_gold": 3,
+     "claims": [
+      {
+       "claim": "The maximum lodging rate for Jackson / Pinedale, Wyoming (Teton / Sublette counties) during the June 1, 2027 to September 30, 2027 season is $441 per night.",
+       "reason": "The first source states: 'Season: June 1, 2027 to September 30, 2027. Maximum lodging rate: $441 per night.' for Jackson / Pinedale, Wyoming (Teton / Sublette counties).",
+       "supported": true
+      },
+      {
+       "claim": "The June 1, 2027 to September 30, 2027 season includes July.",
+       "reason": "July falls between June 1 and September 30, so the season includes July. This is a logical inference from the date range.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R05",
+     "question": "What is the lodging limit in New York City in January?",
+     "answer": "The maximum lodging rate in New York City for January 1, 2027 to February 28, 2027 is $189 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-NY-NEW-YORK-CITY-2",
+       "quote": "Season: January 1, 2027 to February 28, 2027."
+      },
+      {
+       "doc_id": "RATE-NY-NEW-YORK-CITY-2",
+       "quote": "Maximum lodging rate: $189 per night."
+      }
+     ],
+     "seconds": 0.78,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "The maximum lodging rate in New York City for January 1, 2027 to February 28, 2027 is $189 per night.",
+       "reason": "The first source states: 'Season: January 1, 2027 to February 28, 2027. Maximum lodging rate: $189 per night.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R06",
+     "question": "Lodging rate for Portland, Maine in August?",
+     "answer": "The maximum lodging rate for Portland, Maine in August is $216 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-ME-PORTLAND-3",
+       "quote": "Season: June 1, 2027 to September 30, 2027."
+      },
+      {
+       "doc_id": "RATE-ME-PORTLAND-3",
+       "quote": "Maximum lodging rate: $216 per night."
+      }
+     ],
+     "seconds": 0.62,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "The maximum lodging rate for Portland, Maine in August is $216 per night.",
+       "reason": "The sources include per diem rates for Portland, Maine (Cumberland/Sagadahoc counties) with a season from June 1, 2027 to September 30, 2027, which covers August. The maximum lodging rate for that season is $216 per night.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R07",
+     "question": "Lodging rate for Portland, Oregon in August?",
+     "answer": "The maximum lodging rate for Portland, Oregon is $161 per night, and the season covering August is October 1, 2026 to September 30, 2027.",
+     "citations": [
+      {
+       "doc_id": "RATE-OR-PORTLAND-1",
+       "quote": "Maximum lodging rate: $161 per night."
+      },
+      {
+       "doc_id": "RATE-OR-PORTLAND-1",
+       "quote": "Season: October 1, 2026 to September 30, 2027."
+      }
+     ],
+     "seconds": 0.66,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "The maximum lodging rate for Portland, Oregon is $161 per night.",
+       "reason": "The source for Portland, Oregon states 'Maximum lodging rate: $161 per night.'",
+       "supported": true
+      },
+      {
+       "claim": "The season covering August is October 1, 2026 to September 30, 2027.",
+       "reason": "The source for Portland, Oregon states 'Season: October 1, 2026 to September 30, 2027.' August falls within this period.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R08",
+     "question": "What does the government pay for a hotel night in Charleston, West Virginia?",
+     "answer": "The maximum lodging rate is $117 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-WV-CHARLESTON-1",
+       "quote": "Maximum lodging rate: $117 per night."
+      }
+     ],
+     "seconds": 0.47,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 1,
+     "quotes_found": 1,
+     "quotes_from_gold": 1,
+     "claims": [
+      {
+       "claim": "The maximum lodging rate is $117 per night.",
+       "reason": "The source for Charleston, West Virginia (WV) states 'Maximum lodging rate: $117 per night.'",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R09",
+     "question": "What is the standard lodging rate for a county that is not on the list?",
+     "answer": "The standard lodging rate for a county not on the list is $113 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-STANDARD-RATE-1",
+       "quote": "Counties: All counties not listed."
+      },
+      {
+       "doc_id": "RATE-STANDARD-RATE-1",
+       "quote": "Maximum lodging rate: $113 per night."
+      }
+     ],
+     "seconds": 0.55,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "The standard lodging rate for a county not on the list is $113 per night.",
+       "reason": "The first source states 'Standard rate' with 'Maximum lodging rate: $113 per night' for 'All counties not listed'.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "R10",
+     "question": "Which lodging rate applies in Moab in July?",
+     "answer": "The maximum lodging rate in Moab in July is $165 per night.",
+     "citations": [
+      {
+       "doc_id": "RATE-UT-MOAB-4",
+       "quote": "Season: July 1, 2027 to August 31, 2027."
+      },
+      {
+       "doc_id": "RATE-UT-MOAB-4",
+       "quote": "Maximum lodging rate: $165 per night."
+      }
+     ],
+     "seconds": 0.65,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "The maximum lodging rate in Moab in July is $165 per night.",
+       "reason": "The source for the season July 1, 2027 to August 31, 2027 lists a maximum lodging rate of $165 per night for Moab, Utah. July falls within this season.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "B01",
+     "question": "I have a work trip to Aspen in January. What is the lodging rate, and how soon after the trip must I file my voucher?",
+     "answer": "For a January trip to Aspen, Colorado, the maximum lodging rate is $419 per night. You must file your voucher within 5 business days of getting back.",
+     "citations": [
+      {
+       "doc_id": "RATE-CO-ASPEN-2",
+       "quote": "Season: December 1, 2026 to March 31, 2027."
+      },
+      {
+       "doc_id": "RATE-CO-ASPEN-2",
+       "quote": "Maximum lodging rate: $419 per night."
+      },
+      {
+       "doc_id": "travel-and-leave/travel-and-leave-policies/travel-guide-3-travel",
+       "quote": "filling out a voucher-- within 5 business days of getting back."
+      }
+     ],
+     "seconds": 0.78,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 3,
+     "quotes_found": 3,
+     "quotes_from_gold": 3,
+     "claims": [
+      {
+       "claim": "For a January trip to Aspen, Colorado, the maximum lodging rate is $419 per night.",
+       "reason": "The source lists per diem rates for Aspen, Colorado, with a season from December 1, 2026 to March 31, 2027, and a maximum lodging rate of $419 per night. January falls within this season, so the rate is supported.",
+       "supported": true
+      },
+      {
+       "claim": "You must file your voucher within 5 business days of getting back.",
+       "reason": "The source states: 'filling out a voucher-- within 5 business days of getting back.' This directly supports the claim.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "B02",
+     "question": "I am going to Chicago in May. What is the lodging rate, and above what amount do I need receipts for other expenses?",
+     "answer": "For May in Chicago (Cook/Lake counties), the maximum lodging rate is $238 per night. The provided context does not state a receipt threshold for other expenses, so I cannot answer that part based on the available internal documentation; the closest relevant document category is federal per diem rates (lodging and M&IE).",
+     "citations": [
+      {
+       "doc_id": "RATE-IL-CHICAGO-3",
+       "quote": "Season: April 1, 2027 to June 30, 2027."
+      },
+      {
+       "doc_id": "RATE-IL-CHICAGO-3",
+       "quote": "Maximum lodging rate: $238 per night."
+      }
+     ],
+     "seconds": 0.84,
+     "right": false,
+     "abstained": false,
+     "quotes_given": 2,
+     "quotes_found": 2,
+     "quotes_from_gold": 2,
+     "claims": [
+      {
+       "claim": "For May in Chicago (Cook/Lake counties), the maximum lodging rate is $238 per night.",
+       "reason": "The sources include a per diem rate for Chicago, Illinois (IL) with counties Cook/Lake and season April 1, 2027 to June 30, 2027, which covers May. The maximum lodging rate listed for that season is $238 per night.",
+       "supported": true
+      },
+      {
+       "claim": "The provided context does not state a receipt threshold for other expenses.",
+       "reason": "The sources only provide per diem rates for lodging and M&IE; no receipt threshold for other expenses is mentioned.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "B03",
+     "question": "I leave for Vail in 48 hours, in February. What is the lodging rate, and which number do I call to book?",
+     "answer": "For February travel to Vail, Colorado, the maximum lodging rate is $417 per night. To book, call AdTrav at (877) 472-6716.",
+     "citations": [
+      {
+       "doc_id": "RATE-CO-VAIL-2",
+       "quote": "Season: December 1, 2026 to March 31, 2027."
+      },
+      {
+       "doc_id": "RATE-CO-VAIL-2",
+       "quote": "Maximum lodging rate: $417 per night."
+      },
+      {
+       "doc_id": "travel-and-leave/travel-and-leave-policies/travel-guide-faq",
+       "quote": "Call AdTrav at (877) 472-6716 to reserve your hotel"
+      }
+     ],
+     "seconds": 0.77,
+     "right": true,
+     "abstained": false,
+     "quotes_given": 3,
+     "quotes_found": 3,
+     "quotes_from_gold": 3,
+     "claims": [
+      {
+       "claim": "For February travel to Vail, Colorado, the maximum lodging rate is $417 per night.",
+       "reason": "The source lists a season from December 1, 2026 to March 31, 2027 with a maximum lodging rate of $417 per night. February falls within this season.",
+       "supported": true
+      },
+      {
+       "claim": "To book, call AdTrav at (877) 472-6716.",
+       "reason": "The FAQ source states: 'Call AdTrav at (877) 472-6716 to reserve your hotel'.",
+       "supported": true
+      }
+     ]
+    },
+    {
+     "id": "B04",
+     "question": "What are the daily meal rates at Yosemite in December, and how long after approval is a voucher paid out?",
+     "answer": "I cannot answer this question based on the available internal documentation. The context provides the Yosemite December M&IE rate ($86 per day), but it does not state how long after approval a voucher is paid out. The closest relevant document category is travel reimbursement / voucher processing FAQs.",
+     "citations": [],
+     "seconds": 0.68,
+     "right": false,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U01",
+     "question": "What is the lodging rate in Honolulu in March?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is federal per diem rates by city and season.",
+     "citations": [],
+     "seconds": 0.72,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U02",
+     "question": "What is the per diem rate for Paris, France?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is federal per diem rates for domestic locations (U.S. cities and counties).",
+     "citations": [],
+     "seconds": 0.87,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U03",
+     "question": "How many weeks of sabbatical can I take after ten years?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is leave types, such as Paid Parental Leave or Family and Medical Leave Act (FMLA) leave.",
+     "citations": [],
+     "seconds": 0.83,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U04",
+     "question": "What is the yearly budget of the TTS Slack workspace?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is TTS Slack workspace usage and best practices.",
+     "citations": [],
+     "seconds": 0.58,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U05",
+     "question": "What was the lodging rate in Denver in December 2019?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is federal per diem rates for Denver / Aurora, Colorado, but the provided passages cover 2026–2027 seasons and do not include December 2019.",
+     "citations": [],
+     "seconds": 0.61,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    },
+    {
+     "id": "U06",
+     "question": "Which dental insurance company does TTS recommend?",
+     "answer": "I cannot answer this question based on the available internal documentation. The closest relevant document category is Benefits > Submitting benefit forms > Insurance > Dental.",
+     "citations": [],
+     "seconds": 0.54,
+     "right": true,
+     "abstained": true,
+     "quotes_given": 0,
+     "quotes_found": 0,
+     "quotes_from_gold": 0
+    }
+   ]
+  }
+ },
+ "model": "deepseek-flash"
+}
